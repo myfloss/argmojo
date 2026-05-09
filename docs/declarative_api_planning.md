@@ -1125,7 +1125,7 @@ struct MyArgs(Parsable):
 # If not → comptime assert failure with a clear error message
 ```
 
-This catches typos like `depends_on="passwrod"` at compile time — something no other CLI library can do.
+This catches typos like `depends_on="password"` at compile time — something no other CLI library can do.
 
 **Symmetry note**: `depends_on` is symmetric by convention (if A depends on B, B depends on A). A single `depends_on="password"` on `username` generates `required_together(["username", "password"])`. If both sides declare it, deduplication in `to_command()` prevents double-registration.
 

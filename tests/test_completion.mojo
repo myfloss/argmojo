@@ -1199,7 +1199,7 @@ def test_typo_subcommand_suggests() raises:
     root.add_subcommand(search^)
     root.add_subcommand(list_cmd^)
 
-    var args: List[String] = ["app", "serach"]
+    var args: List[String] = ["app", "search"]
     var caught = False
     try:
         _ = root.parse_arguments(args)
@@ -1211,7 +1211,7 @@ def test_typo_subcommand_suggests() raises:
             msg="Error should say 'unrecognized subcommand'",
         )
         assert_true(
-            "serach" in msg,
+            "search" in msg,
             msg="Error should contain the bad token 'serach'",
         )
     assert_true(caught, msg="Should have raised error for 'serach'")
